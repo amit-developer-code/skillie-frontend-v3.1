@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Template: Timeline — monochrome, letter-spaced name, timeline rail with dots.
+   Measured in mm on A4.
+
+   Horizontal grid (from the left edge of the sheet):
+     15mm    timeline rail (name rail, title dot, body rail)
+     22.9mm  content start
+     147mm   right column / contact strip
+     190mm   content end (20mm right margin)
+   ========================================================================== */
+
+.root {
+  --text: #4a4a4a;
+  --rail: 0.3mm;
+  --rail-x: 15mm;
+  --gutter: 7.6mm;
+  --display: var(--font-resume-display), "Segoe UI", Arial, sans-serif;
+
+  padding-bottom: 14mm;
+  color: var(--text);
+  font-family: var(--font-resume-body), "Segoe UI", Arial, sans-serif;
+  font-size: 8.2pt;
+  line-height: 1.7;
+}
+
+/* ---------- Name ---------- */
+
+.header { padding: 23.5mm 20mm 0 var(--rail-x); }
+
+.name {
+  min-height: 30mm;
+  padding: 1.5mm 0 2.5mm var(--gutter);
+  border-left: var(--rail) solid var(--accent);
+}
+
+.first,
+.last {
+  font-family: var(--display);
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.first {
+  font-size: 29pt;
+  font-weight: 300;
+  letter-spacing: 0.6em;
+  line-height: 1.2;
+}
+
+.last {
+  font-size: 40pt;
+  font-weight: 800;
+  letter-spacing: 0.52em;
+  line-height: 1.15;
+}
+
+/* ---------- Title band + contact strip ---------- */
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 15mm;
+  margin-top: 3mm;
+}
+
+.titleBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 141mm;
+  min-width: 0;
+  padding: 0 4mm 0 calc(var(--rail-x) + var(--rail) + var(--gutter));
+  border: var(--rail) solid var(--accent);
+  border-left: 0;
+}
+
+.titleBox::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--rail-x) + var(--rail) / 2 - 1mm);
+  width: 2mm;
+  height: 2mm;
+  margin-top: -1mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--display);
+  font-size: 11.5pt;
+  font-weight: 600;
+  letter-spacing: 0.9em;
+  word-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 4.2mm minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  width: 52mm;
+  margin-left: 6mm;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 5.6pt;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contactValue {
+  display: flex;
+  align-items: center;
+  padding-left: 2mm;
+  font-size: 6.6pt;
+  line-height: 1.35;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4.5mm;
+  background: var(--accent);
+}
+
+/* ---------- Body ---------- */
+
+.body {
+  margin: 3.5mm 20mm 0 var(--rail-x);
+  padding: 12mm 0 2mm var(--gutter);
+  border-left: var(--rail) solid var(--accent);
+  /* ...and continuation pages start below a top margin instead of at the edge */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.heading {
+  margin: 0 0 3mm;
+  font-family: var(--display);
+  font-size: 13.5pt;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  line-height: 1.3;
+  color: var(--accent);
+  text-transform: uppercase;
+  /* Keep a section's heading on the same page as its first entry. */
+  break-after: avoid;
+}
+
+.text p + p,
+.text p + ul,
+.text ul + p,
+.text ul + ul { margin-top: 2.6mm; }
+
+.bullets {
+  margin: 0;
+  padding: 0 0 0 3.6mm;
+  list-style: disc;
+}
+
+.bullets li { padding-left: 0.6mm; }
+
+.columns {
+  display: flex;
+  gap: 16mm;
+  margin-top: 9mm;
+}
+
+.columns:first-child { margin-top: 0; }
+
+.main { flex: 1; min-width: 0; }
+
+.side { flex: 0 0 43mm; min-width: 0; }
+
+.main .heading,
+.side .heading { margin-bottom: 4.5mm; }
+
+/* ---------- Experience ---------- */
+
+.job { position: relative; break-inside: avoid; }
+
+.job + .job { margin-top: 8mm; }
+
+/* Dot sitting on the body rail */
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0.9mm;
+  left: calc(-1 * var(--gutter) - var(--rail) / 2 - 1mm);
+  width: 2mm;
+  height: 2mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.company,
+.degree,
+.group {
+  font-family: var(--display);
+  font-size: 7.8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  color: #222;
+  text-transform: uppercase;
+}
+
+.meta {
+  margin-bottom: 1.6mm;
+  font-size: 7.6pt;
+  letter-spacing: 0.17em;
+  line-height: 1.6;
+  color: #444;
+  text-transform: uppercase;
+}
+
+.sep { padding: 0 0.6em; }
+
+/* Pieces of a meta line wrap as whole units, breaking only at the separator */
+.chunk { display: inline-block; max-width: 100%; }
+
+.nowrap { white-space: nowrap; }
+
+/* ---------- Projects ---------- */
+
+.main > section + .projectsSection { margin-top: 12mm; }
+
+.projectFoot {
+  margin-top: 1.6mm;
+  font-size: 7.6pt;
+  line-height: 1.6;
+  color: #444;
+}
+
+.projectFoot a { color: inherit; }
+
+/* ---------- Skills ---------- */
+
+.skillGroup + .skillGroup { margin-top: 5mm; }
+
+.group { margin-bottom: 2.4mm; }
+
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  position: relative;
+  padding-left: 4mm;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+
+.skills li + li { margin-top: 2.5mm; }
+
+.skills li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.6mm;
+  width: 1.1mm;
+  height: 1.1mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Education ---------- */
+
+.skillsSection + .educationSection { margin-top: 12mm; }
+
+.educationList {
+  margin-left: 0.4mm;
+  padding-left: 3.6mm;
+  border-left: var(--rail) solid var(--accent);
+}
+
+.education {
+  position: relative;
+  line-height: 1.65;
+  break-inside: avoid;
+}
+
+.education + .education { margin-top: 5mm; }
+
+.education::before {
+  content: "";
+  position: absolute;
+  top: 0.7mm;
+  left: calc(-3.6mm - var(--rail) / 2 - 1mm);
+  width: 2mm;
+  height: 2mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.educationLine {
+  font-size: 7.6pt;
+  letter-spacing: 0.08em;
+  color: #444;
+}
+
+/* ---------- Empty state ---------- */
+
+.placeholder {
+  color: #9a9a9a;
+  font-style: italic;
+}

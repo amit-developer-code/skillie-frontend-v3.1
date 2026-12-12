@@ -1,0 +1,156 @@
+/* Shared look for the landing page and every section component in
+   components/landing/sections. Apply `.theme` on the page root. */
+
+.theme {
+  --brand: #5c50e4;
+  --brand-hover: #4b40cb;
+  --brand-text: #4b40cb;
+  --brand-deep: #241d6b;
+  --ink: #1b1740;
+  --body: #4a4668;
+  --muted: #5e5a7d;
+  --line: #e7e4f5;
+  --line-strong: #d6d1f0;
+  --canvas: #fbfaff;
+  --wash: #f4f2ff;
+  --surface: #ffffff;
+  --marker: #ffd84d;
+
+  --lilac: #eeebff;
+  --lilac-ink: #4b40cb;
+  --mint: #e3f5ec;
+  --mint-ink: #12704a;
+  --peach: #ffebdd;
+  --peach-ink: #a8481a;
+  --sky: #e4eeff;
+  --sky-ink: #2153c2;
+  --butter: #fff4cf;
+  --butter-ink: #7c5200;
+  --rose: #fde7f1;
+  --rose-ink: #a62c63;
+
+  /* Read by the try-it builder dialog and resume sheet in landing.module.css */
+  --paper: #fbfaff;
+  --accent: #5c50e4;
+  --primary: #5c50e4;
+  --primary-hover: #4b40cb;
+  --tint: #eeebff;
+  --tint-strong: #d6d1f0;
+  --field: #7d7998;
+
+  --shadow-soft: 0 1px 2px rgb(27 23 64 / 4%), 0 12px 32px -12px rgb(92 80 228 / 18%);
+  --shadow-float: 0 24px 60px -20px rgb(36 29 107 / 30%);
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.theme :where(h1, h2, h3, h4, p, ul, ol, dl, dd) {
+  margin: 0;
+}
+
+.theme :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.theme :where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme :where(a, button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.theme :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.display em {
+  font-style: italic;
+  color: var(--brand);
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btnPrimary {
+  composes: btn;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgb(92 80 228 / 60%);
+}
+
+.btnPrimary:hover {
+  background: var(--brand-hover);
+}
+
+.btnSecondary {
+  composes: btn;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btnSecondary:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.btnLight {
+  composes: btn;
+  background: #fff;
+  color: var(--brand-deep);
+}
+
+.btnLight:hover {
+  background: var(--lilac);
+}

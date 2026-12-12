@@ -1,0 +1,289 @@
+/* Preview pages for section versions (/refernace/...). */
+
+.page {
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Zero specificity, so section components keep their own margins */
+:where(.page) :where(h1, h2, p, ul, ol) {
+  margin: 0;
+}
+
+:where(.page) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.top {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 48px 32px 32px;
+}
+
+.crumbs {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.crumbs a {
+  color: var(--brand-text);
+}
+
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.lead {
+  max-width: 640px;
+  color: var(--body);
+}
+
+.lead code {
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--lilac);
+  color: var(--brand-text);
+}
+
+/* minmax(0, 1fr): wide content (like the promise ticker) must not widen every frame */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px 32px 96px;
+}
+
+.version {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.tag {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.live {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.open {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+
+.desc {
+  max-width: 720px;
+  color: var(--body);
+}
+
+.label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Desktop frame: the component rendered inline at page width */
+
+.frame {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--canvas);
+  overflow: clip;
+}
+
+/* Placeholder page under the navigation */
+
+.skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  min-height: 420px;
+  padding: 56px max(32px, calc((100% - 1136px) / 2));
+  background:
+    radial-gradient(40% 60% at 80% 30%, rgb(182 174 255 / 40%), transparent 70%),
+    var(--canvas);
+}
+
+.skeletonDark {
+  background:
+    radial-gradient(40% 60% at 80% 30%, rgb(141 128 243 / 40%), transparent 70%),
+    #1b1740;
+}
+
+.lines {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.lines span {
+  display: block;
+  height: 16px;
+  border-radius: 999px;
+  background: rgb(27 23 64 / 8%);
+}
+
+.lines .big {
+  height: 44px;
+  border-radius: 12px;
+  background: rgb(27 23 64 / 12%);
+}
+
+.skeletonDark .lines span {
+  background: rgb(255 255 255 / 12%);
+}
+
+.block {
+  border-radius: 24px;
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid var(--line);
+  min-height: 240px;
+}
+
+.skeletonDark .block {
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 12%);
+}
+
+.tall {
+  min-height: 1600px;
+}
+
+/* Phone frame: an iframe so the phone layout really applies */
+
+.phoneRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.phone {
+  width: 390px;
+  max-width: 100%;
+  height: 560px;
+  border-radius: 32px;
+  border: 8px solid var(--ink);
+  background: var(--canvas);
+}
+
+.phoneNote {
+  flex: 1 1 260px;
+  max-width: 420px;
+  padding-top: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Index of sections */
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px 32px 96px;
+}
+
+.sectionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a.sectionCard:hover {
+  border-color: var(--brand);
+}
+
+.sectionCard small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ready {
+  color: var(--mint-ink) !important;
+}
+
+@media (max-width: 639px) {
+  .top,
+  .list,
+  .sections {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .skeleton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block {
+    display: none;
+  }
+}
+
+/* Taller phone frame for sections that fill the first screen (hero) */
+
+.phoneTall {
+  height: 844px;
+}
+
+/* Breathing room for sections that sit flush against the one before */
+
+.framePadded {
+  padding: 32px 0;
+}

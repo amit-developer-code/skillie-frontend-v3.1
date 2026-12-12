@@ -1,0 +1,7 @@
+/* Landing page root at `/`. Layout: docs/landing-page-layout.md.
+   Each section styles itself in components/landing/sections/<section>/.
+   The pre-split page and its styles are kept in docs/legacy-landing/. */
+
+.root {
+  composes: theme from "./base.module.css";
+}

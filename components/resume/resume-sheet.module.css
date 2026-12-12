@@ -1,0 +1,25 @@
+/* The A4 sheet every template renders into. --accent and --paper are set
+   inline from the resume's theme (or the template's defaults); a template can
+   paint the whole sheet by setting --sheet-background. */
+
+.sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--sheet-background, var(--paper));
+  overflow: hidden;
+  text-align: left;
+  /* When printing onto several pages, each page repeats the sheet's padding */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet p { margin: 0; }
+
+.sheet a {
+  color: inherit;
+  text-decoration: none;
+}

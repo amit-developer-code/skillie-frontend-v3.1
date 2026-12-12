@@ -1,0 +1,997 @@
+/* Roadmap deep-dive versions (index.tsx). Shared pieces first, then one block per
+   version, then tablet and phone rules. `composes` only on single-class selectors,
+   straight from base.module.css. */
+
+.container {
+  composes: container from "../../base.module.css";
+}
+
+.section {
+  padding: 112px 0;
+  background: var(--canvas);
+}
+
+/* Section head */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+  margin-bottom: 56px;
+}
+
+.headSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  justify-self: end;
+  max-width: 440px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--brand-text);
+}
+
+.kicker b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 4px;
+  background: var(--marker);
+  color: var(--ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kicker span,
+.eyebrow,
+.partLabel,
+.versusLabel {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  composes: display from "../../base.module.css";
+  font-size: clamp(34px, 4.2vw, 52px);
+  line-height: 1.08;
+  max-width: 680px;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--body);
+}
+
+.leadLeft {
+  max-width: 480px;
+  margin: 20px 0 16px;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Benefit list (Planner, Versus, Week) */
+
+.benefits {
+  display: grid;
+  gap: 18px;
+}
+
+.benefitsSpaced {
+  margin-top: 32px;
+}
+
+.benefits li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.benefits b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.benefits p {
+  font-size: 15px;
+  color: var(--body);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tile, var(--lilac));
+  color: var(--tile-ink, var(--brand));
+}
+
+/* Sample stage card */
+
+.stage {
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.stageHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.stageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sampleTag {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stageLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.stageLine svg {
+  flex: none;
+  color: var(--mint-ink);
+}
+
+.stageLine + .stageLine svg {
+  color: var(--sky-ink);
+}
+
+.partLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 10px;
+  color: var(--muted);
+}
+
+.resources {
+  display: grid;
+  gap: 8px;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.resourceText {
+  flex: 1;
+  min-width: 0;
+}
+
+.resourceText b {
+  display: block;
+  font-weight: 600;
+}
+
+.resourceText small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.resourceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: var(--brand);
+}
+
+.priceFree,
+.pricePaid {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.priceFree {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.pricePaid {
+  background: var(--butter);
+  color: var(--butter-ink);
+}
+
+.replan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--peach);
+  color: var(--peach-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.replan svg {
+  flex: none;
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proofs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: var(--brand-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* V1 · Planner */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #eeebff, #f7f6ff 60%);
+  box-shadow: var(--shadow-float);
+}
+
+.plannerSide {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.plannerLabel {
+  padding: 8px 8px 4px;
+}
+
+.module {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--tile, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.module small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--body);
+}
+
+.moduleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tile-ink, var(--brand));
+}
+
+.moduleActive {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.plannerMain {
+  padding: 20px;
+}
+
+/* V2 · Versus */
+
+.versus {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.checklist {
+  padding: 36px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 28px;
+  background: #f3f2f7;
+  color: var(--muted);
+}
+
+.versusLabel {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.checkItems {
+  display: grid;
+  gap: 14px;
+  font-size: 18px;
+}
+
+.checkItems li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #c9c6d6;
+  border-radius: 5px;
+}
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.missing li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e8e6ef;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-color: rgb(94 90 125 / 45%);
+}
+
+.vs {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--marker);
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+
+.roadmapSide {
+  padding: 36px 40px;
+  border: 2px solid var(--brand);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.roadmapSide .versusLabel {
+  color: var(--brand-text);
+}
+
+.benefitsPlain {
+  gap: 20px;
+}
+
+/* V3 · Annotated */
+
+.annotated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.annotatedCard {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+}
+
+.notesLeft,
+.notesRight {
+  display: grid;
+  gap: 16px;
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--tile);
+}
+
+.noteNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note b {
+  display: block;
+  margin: 3px 0 4px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.note p {
+  font-size: 14px;
+  color: var(--body);
+}
+
+/* V4 · Week */
+
+.weekPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 72px 64px;
+  border-radius: 32px;
+  background: linear-gradient(165deg, #2a2190 0%, #1b1740 60%, #15112f 100%);
+  color: #fff;
+}
+
+.weekPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(35% 45% at 90% 5%, rgb(141 128 243 / 45%), transparent 70%),
+    radial-gradient(30% 40% at 5% 100%, rgb(255 216 77 / 10%), transparent 70%);
+}
+
+.weekText .h2 {
+  color: #fff;
+}
+
+.weekText .h2 em {
+  color: #c2bbff;
+}
+
+.weekText .lead {
+  color: #d3cff0;
+}
+
+.weekText .kicker {
+  color: #c2bbff;
+}
+
+.soonDark {
+  border-color: rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 8%);
+  color: #d3cff0;
+}
+
+.benefitsDark {
+  margin-top: 32px;
+  gap: 14px;
+}
+
+.benefitsDark b {
+  color: #fff;
+}
+
+.benefitsDark p {
+  color: #b9b4dc;
+  font-size: 14px;
+}
+
+.benefitsDark .benefitIcon {
+  background: rgb(255 255 255 / 10%);
+  color: var(--tile);
+}
+
+.weekCard {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 60%);
+}
+
+.days {
+  display: grid;
+  gap: 6px;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+
+.dayFree {
+  background: repeating-linear-gradient(135deg, var(--wash) 0 6px, #ebe8fb 6px 12px);
+}
+
+.dayName {
+  flex: none;
+  width: 36px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dayTasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rest {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.task {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border-left: 3px solid var(--brand);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.task b {
+  font-weight: 600;
+}
+
+.task small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.taskMissed {
+  border-left-color: #c9c6d6;
+  color: var(--muted);
+}
+
+.taskMissed b {
+  text-decoration: line-through;
+}
+
+.taskMoved {
+  border-left-color: var(--peach-ink);
+  background: var(--peach);
+}
+
+.taskMoved small {
+  color: var(--peach-ink);
+  font-weight: 600;
+}
+
+/* V5 · Bento */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--tile);
+}
+
+.tile:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.tileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tileTop .benefitIcon {
+  background: var(--surface);
+}
+
+.tileTop .sampleTag {
+  background: rgb(255 255 255 / 70%);
+}
+
+.tileVisual {
+  display: flex;
+  align-items: center;
+  min-height: 128px;
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 75%);
+}
+
+.tile h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.tile p {
+  font-size: 15px;
+  color: var(--body);
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.link + .link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 8px;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.link_done {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.link_active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.link_next {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  height: 96px;
+}
+
+.bars span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.bars i {
+  width: 100%;
+  height: var(--h);
+  border-radius: 6px 6px 3px 3px;
+  background: var(--tile-ink);
+  opacity: 0.8;
+}
+
+.miniResources {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.miniResources > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--tile-ink);
+}
+
+.moveFrom,
+.moveTo {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.moveFrom {
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.moveTo {
+  background: var(--tile-ink);
+  color: #fff;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .head,
+  .split,
+  .weekPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headSide {
+    justify-self: start;
+  }
+
+  .split,
+  .weekPanel {
+    gap: 40px;
+  }
+
+  .weekPanel {
+    padding: 56px 40px;
+  }
+
+  .versus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .annotated {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .annotatedCard {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile,
+  .tile:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  .tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Stacked: the "vs" badge sits centred in the 40px gap between the cards
+   (52px badge, -46px margins, so the cards stay 40px apart). */
+@media (max-width: 1023px) {
+  .vs {
+    position: static;
+    justify-self: center;
+    margin: -46px 0;
+    transform: none;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 639px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    border-radius: 22px;
+  }
+
+  .plannerMain,
+  .stage {
+    padding: 18px;
+  }
+
+  .resource {
+    flex-wrap: wrap;
+  }
+
+  .checklist,
+  .roadmapSide {
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .annotated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weekPanel {
+    margin: 0 -8px;
+    padding: 44px 20px;
+    border-radius: 24px;
+  }
+
+  .weekCard {
+    padding: 16px;
+  }
+
+  .day {
+    padding: 8px 10px;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile:last-child {
+    grid-column: auto;
+  }
+}

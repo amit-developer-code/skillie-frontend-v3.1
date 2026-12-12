@@ -1,0 +1,51 @@
+/* Hidden until the first measurement, so the unscaled sheet never flashes. */
+.scaleBox {
+  position: relative;
+  margin: 0 auto;
+  opacity: 0;
+}
+
+.scaleBox[data-ready] {
+  opacity: 1;
+}
+
+/* Kept laid out (not display: none) off screen, so text fitting can measure it. */
+.printRoot {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Print — only the resume sheet is printed, at true A4 size.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  :global(body):has(> .printRoot) {
+    display: block !important;
+    min-height: 0 !important;
+    background: var(--print-paper, #fff) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :global(body):has(> .printRoot) > :not(.printRoot) {
+    display: none !important;
+  }
+
+  .printRoot {
+    position: static;
+    visibility: visible;
+  }
+
+  .printRoot > * {
+    min-height: 296mm;
+  }
+}

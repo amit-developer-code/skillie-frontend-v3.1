@@ -1,0 +1,842 @@
+/* Big menus (navigation V11–V15). Colours come from `.theme` in ../../base.module.css. */
+
+.mono {
+  composes: mono from "../../base.module.css";
+}
+
+.btnPrimary {
+  composes: btnPrimary from "../../base.module.css";
+}
+
+.btnSecondary {
+  composes: btnSecondary from "../../base.module.css";
+}
+
+.btnLight {
+  composes: btnLight from "../../base.module.css";
+}
+
+.btnGhostLight {
+  composes: btn from "../../base.module.css";
+  border-color: rgb(255 255 255 / 35%);
+  background: transparent;
+  color: #fff;
+}
+
+.btnGhostLight:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+/* Shared */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--brand-text);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.close:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.closeLight {
+  border-color: rgb(255 255 255 / 35%);
+  background: transparent;
+  color: #fff;
+}
+
+.closeLight:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgb(255 255 255 / 10%);
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+}
+
+.logoWhite img {
+  filter: brightness(0) invert(1);
+}
+
+.startButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--tile-ink);
+}
+
+/* Every big menu is a <dialog>: reset the browser box */
+
+.panel,
+.preview,
+.tiles,
+.sheet,
+.index {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+}
+
+.panel::backdrop,
+.sheet::backdrop {
+  background: rgb(27 23 64 / 45%);
+  backdrop-filter: blur(4px);
+}
+
+.preview::backdrop,
+.tiles::backdrop,
+.index::backdrop {
+  background: transparent;
+}
+
+.preview,
+.tiles,
+.index {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.fullInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+}
+
+.fullHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+}
+
+/* V11 Side panel */
+
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(520px, 100%);
+  height: 100%;
+  background: var(--surface);
+  box-shadow: -24px 0 60px -20px rgb(36 29 107 / 35%);
+  overflow-y: auto;
+}
+
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100%;
+  padding: 20px 32px 32px;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelHead .mono {
+  color: var(--muted);
+}
+
+.panelLinks {
+  display: grid;
+  margin-bottom: 12px;
+}
+
+.panelLinks a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.panelLinks a svg {
+  margin-left: auto;
+  align-self: center;
+  color: var(--brand);
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity 160ms ease, translate 160ms ease;
+}
+
+.panelLinks a:hover {
+  color: var(--brand);
+  font-style: italic;
+}
+
+.panelLinks a:hover svg,
+.panelLinks a:focus-visible svg {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.panelInner > .mono {
+  color: var(--muted);
+}
+
+.panelProduct {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.panelProduct a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.panelProduct a:hover {
+  background: var(--wash);
+}
+
+.panelInner > .startButtons {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* V12 Hover preview */
+
+.preview {
+  background:
+    radial-gradient(40% 50% at 85% 20%, rgb(182 174 255 / 45%), transparent 70%),
+    radial-gradient(30% 40% at 10% 90%, rgb(255 216 77 / 20%), transparent 70%),
+    var(--wash);
+}
+
+.previewBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  flex: 1;
+}
+
+.previewLinks {
+  display: grid;
+  gap: 2px;
+}
+
+.previewLinks a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 4px 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: rgb(27 23 64 / 35%);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.previewLinks a.previewActive {
+  color: var(--ink);
+}
+
+.previewLinks a .num {
+  padding: 1px 4px;
+}
+
+.previewLinks a.previewActive .num {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -24px rgb(36 29 107 / 30%);
+}
+
+.previewIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--lilac);
+  color: var(--brand);
+}
+
+.previewCard > .mono {
+  color: var(--muted);
+}
+
+.previewText {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.previewChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.previewChips li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.previewGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--brand-text);
+  text-decoration: none;
+}
+
+.previewGo:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.preview .fullInner > .startButtons {
+  max-width: 420px;
+}
+
+/* V13 Tile grid */
+
+.tiles {
+  background:
+    radial-gradient(50% 60% at 90% 0%, rgb(182 174 255 / 45%), transparent 70%),
+    linear-gradient(140deg, #4b40cb, #5c50e4 55%, #6f63ea);
+  color: #fff;
+}
+
+.tilesLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tilesLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tilesLinks a:hover {
+  background: #fff;
+  color: var(--brand-deep);
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 190px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--tile);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 200ms ease;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+}
+
+.tileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--tile-ink);
+  margin-bottom: auto;
+}
+
+.tileTitle {
+  margin-top: 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tileBody {
+  font-size: 15px;
+  color: var(--body);
+}
+
+.tileArrow {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  color: var(--tile-ink);
+}
+
+.tilesFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: #eeebff;
+}
+
+.tilesFoot .startButtons {
+  min-width: 320px;
+}
+
+/* V14 Drop sheet */
+
+.sheet {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.sheetPanel {
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 0 max(32px, calc((100% - 1136px) / 2)) 40px;
+  background: var(--surface);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 30px 80px -30px rgb(36 29 107 / 45%);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  margin-bottom: 16px;
+}
+
+.sheetBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.sheetBody .mono {
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.sheetLinks {
+  display: grid;
+  gap: 2px;
+}
+
+.sheetLinks a {
+  display: block;
+  padding: 6px 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sheetLinks a:hover {
+  color: var(--brand);
+  font-style: italic;
+}
+
+.sheetProduct {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.sheetProduct a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sheetProduct a:hover {
+  background: var(--wash);
+}
+
+.sheetProduct b {
+  display: block;
+  font-size: 15px;
+}
+
+.sheetProduct small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sheetStart {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--lilac);
+}
+
+.sheetTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.sheetSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.sheetSearch:focus-within {
+  border-color: var(--brand);
+}
+
+.sheetSearch input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.sheetSearch .btnPrimary {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.sheetTry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sheetTry a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 70%);
+  color: var(--body);
+  text-decoration: none;
+}
+
+.sheetTry a:hover {
+  color: var(--brand-text);
+}
+
+.sheetLogin {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+
+/* V15 Index */
+
+.index {
+  background: var(--canvas);
+}
+
+.indexList {
+  border-top: 1px solid var(--ink);
+}
+
+.indexList a {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 340px) 48px;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 200ms ease, padding 200ms ease;
+}
+
+.indexList a:hover,
+.indexList a:focus-visible {
+  background: var(--lilac);
+  padding-left: 24px;
+}
+
+.indexTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.indexList a:hover .indexTitle {
+  font-style: italic;
+  color: var(--brand);
+}
+
+.indexText {
+  font-size: 15px;
+  color: var(--body);
+}
+
+.indexArrow {
+  justify-self: end;
+  color: var(--brand);
+  transition: transform 200ms ease;
+}
+
+.indexList a:hover .indexArrow {
+  transform: rotate(45deg);
+}
+
+.indexFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.indexFoot .startButtons {
+  min-width: 320px;
+}
+
+/* Opening motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel[open] {
+    animation: slideIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .sheet[open] .sheetPanel {
+    animation: dropIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .preview[open],
+  .tiles[open],
+  .index[open] {
+    animation: fadeIn 220ms ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      translate: 100% 0;
+    }
+  }
+
+  @keyframes dropIn {
+    from {
+      translate: 0 -40px;
+      opacity: 0;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .previewBody,
+  .sheetBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .previewCard {
+    display: none;
+  }
+
+  .previewLinks a {
+    color: var(--ink);
+  }
+
+  .tileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indexList a {
+    grid-template-columns: 40px minmax(0, 1fr) 32px;
+  }
+
+  .indexText {
+    display: none;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 639px) {
+  .fullInner {
+    padding: 0 20px 28px;
+    gap: 28px;
+  }
+
+  .panelInner {
+    padding: 16px 20px 24px;
+  }
+
+  .panelLinks a {
+    font-size: 32px;
+  }
+
+  .tileGrid,
+  .sheetProduct {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .tileTitle {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .sheetPanel {
+    padding: 0 20px 28px;
+  }
+
+  .tilesFoot .startButtons,
+  .indexFoot .startButtons {
+    min-width: 0;
+    width: 100%;
+  }
+}
