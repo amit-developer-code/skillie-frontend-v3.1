@@ -10,7 +10,9 @@ import { Navigation } from "@/components/landing/sections/navigation"
 import { PillarsSection } from "@/components/landing/sections/pillars"
 import { PracticeSection } from "@/components/landing/sections/practice"
 import { PromiseSection } from "@/components/landing/sections/promise"
+import { RewardsSection } from "@/components/landing/sections/rewards"
 import { RoadmapSection } from "@/components/landing/sections/roadmap"
+import { ToolsSection } from "@/components/landing/sections/tools"
 
 export const metadata: Metadata = {
   title: "Skillie — Learn the right skills. Prove you're ready.",
@@ -49,6 +51,12 @@ export default function Home() {
 
         {/* 07 Practice and assessments */}
         <PracticeSection version="bento" />
+
+        {/* 08 Career tools */}
+        <ToolsSection version="rail" />
+
+        {/* 09 Rewards */}
+        <RewardsSection version="kingdom" />
       </main>
     </div>
   )

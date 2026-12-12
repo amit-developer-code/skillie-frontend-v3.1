@@ -1,0 +1,193 @@
+/* 11 · Free vs Premium. */
+
+.container {
+  composes: container from "../../base.module.css";
+}
+
+.section {
+  padding: 112px 0;
+  background: var(--surface);
+}
+
+.head {
+  composes: head from "../../head.module.css";
+}
+
+.kicker {
+  composes: kicker from "../../head.module.css";
+}
+
+.h2 {
+  composes: h2 from "../../head.module.css";
+}
+
+.lead {
+  composes: lead from "../../head.module.css";
+}
+
+.btnSecondary {
+  composes: btnSecondary from "../../base.module.css";
+  margin-top: auto;
+}
+
+.btnLight {
+  composes: btnLight from "../../base.module.css";
+  margin-top: auto;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--canvas);
+}
+
+.featured {
+  border-color: transparent;
+  background: linear-gradient(160deg, #6a5ef0 0%, var(--brand) 45%, var(--brand-deep) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-float);
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planHead h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.planNote {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.featured .price {
+  border-color: rgb(255 255 255 / 20%);
+}
+
+.price b {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.price span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.featured .price span {
+  color: rgb(255 255 255 / 75%);
+}
+
+.features {
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.featureText {
+  flex: 1;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: var(--brand-text);
+}
+
+.featured .check {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.now {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.footnote {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.featured .footnote {
+  color: rgb(255 255 255 / 75%);
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: 88px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .plan {
+    padding: 28px 24px;
+  }
+}

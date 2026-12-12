@@ -36,7 +36,7 @@ Component) and a picker component (for example `<Navigation version="…" />`).
 Shared colours, buttons and fonts are in `components/landing/base.module.css`
 (`.theme` on the page root) and `components/landing/fonts.ts`. Every version
 is previewed at `/refernace/<section>`; add new sections to the list in
-`app/refernace/page.tsx`. Done so far: Navigation, Hero, Six-step promise, Six career pillars, How it works, Roadmap deep-dive, Evidence and readiness, Practice and assessments.
+`app/refernace/page.tsx`. Done so far: Navigation, Hero, Six-step promise, Six career pillars, How it works, Roadmap deep-dive, Evidence and readiness, Practice and assessments, Career tools, Rewards.
 `app/page.tsx` holds only the sections picked so far; the page as it was
 before the split (all 14 sections and the footer) is in
 `../docs/legacy-landing/` for reference when building the remaining sections.

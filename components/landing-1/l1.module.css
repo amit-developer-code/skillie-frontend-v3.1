@@ -1,0 +1,1492 @@
+/* Landing page version 1 (app/landing-1): extra explanatory pieces on top of
+   the loud design in components/landing-v2/v2.module.css. Uses its variables. */
+
+.strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Logo palette: every colour is built around the logo indigo (#5C50E4).
+   Overrides the variables from v2.module.css; doubled class beats `.page`. */
+
+.indigo.indigo {
+  --ink: #1a1446;
+  --text: #2f2a5c;
+  --soft: #67618f;
+  --paper: #fbfaff; /* page background: a near-white with a hint of lavender */
+  --white: #ffffff;
+  --brand: #5c50e4;
+
+  /* Same variable names as v2, new hues: lavender, orchid, periwinkle */
+  --lime: #c9c2ff;
+  --violet: #a79cfa;
+  --sky: #bcd3ff;
+  --pink: #f6c3ec;
+  --orange: #e2c8ff;
+  --yellow: #ffe27a;
+
+  --live-dot: var(--brand);
+  --stripe: #3b3285;
+  --nav-cta: var(--brand);
+  --nav-cta-ink: #ffffff;
+  --dots: rgb(92 80 228 / 16%);
+}
+
+/* Hero: layout of the hero on `/` (big full-width headline, rule, lead + search
+   row, five-step strip), in this page's bold outlined style. */
+
+.hero {
+  padding: 56px 0 88px;
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.heroTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.announce {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.announce b {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--white);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroNote {
+  color: var(--soft);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 48px 0 56px;
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(44px, 8.4vw, 128px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.heroTitle > span,
+.heroTitle mark {
+  text-wrap: balance;
+}
+
+.heroTitle mark {
+  display: inline-block;
+  padding: 0 0.12em 0.06em;
+  border: var(--line);
+  border-radius: 0.14em;
+  background: var(--brand);
+  box-shadow: 8px 8px 0 var(--ink);
+  color: var(--white);
+  rotate: -1.2deg;
+}
+
+.heroRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px 64px;
+  padding-top: 32px;
+  border-top: var(--line);
+}
+
+.heroLead {
+  max-width: 520px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.heroSearchCol {
+  display: grid;
+  gap: 16px;
+}
+
+.heroSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 18px;
+  border: var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--soft);
+}
+
+.heroSearch:focus-within {
+  box-shadow: var(--shadow-lg);
+}
+
+.heroSearch svg {
+  flex: none;
+}
+
+.heroSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.heroSearch input:focus {
+  outline: none;
+}
+
+.heroSearch input::placeholder {
+  color: var(--soft);
+}
+
+.heroTry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.heroTry span {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.heroTry a {
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.heroTry a:hover {
+  background: var(--lime);
+  transform: rotate(-2deg);
+}
+
+.heroSteps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 64px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.heroSteps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 20px 24px;
+  border-left: var(--line);
+}
+
+.heroSteps li:first-child {
+  border-left: 0;
+}
+
+.heroSteps b {
+  margin-top: 6px;
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.heroSteps p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.heroStepNum {
+  padding: 2px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .heroRow {
+    grid-template-columns: 1fr;
+  }
+
+  .heroSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heroSteps li {
+    border-left: 0;
+    border-top: var(--line);
+  }
+
+  .heroSteps li:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .heroSteps li:nth-child(even) {
+    border-left: var(--line);
+  }
+
+  .heroSteps li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    padding: 36px 0 64px;
+  }
+
+  .heroTitle {
+    margin: 32px 0 40px;
+  }
+
+  .heroTitle mark {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .heroSearch {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+
+  .heroSearch svg {
+    margin-left: 8px;
+  }
+
+  .heroSearch button {
+    flex-basis: 100%;
+  }
+
+  .heroSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .heroSteps li,
+  .heroSteps li:nth-child(even) {
+    border-left: 0;
+  }
+
+  .heroSteps li:nth-child(2) {
+    border-top: var(--line);
+  }
+}
+
+/* Footer, arranged like the reference the user shared: brand block (logo, statement,
+   topic line) beside three link columns; a large faded wordmark; a divider running
+   across the wordmark; copyright and "Back to top" below it. */
+
+.footer {
+  --word-size: min(300px, 21vw);
+
+  padding: 80px 0 32px;
+  overflow: hidden;
+  border-top: var(--line);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 48px 64px;
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 420px;
+}
+
+.footerLogo {
+  display: inline-flex;
+  color: var(--white);
+}
+
+.footerLogo svg {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+
+.footerStatement {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.footerTopics {
+  color: rgb(255 255 255 / 45%);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footerCol h3 {
+  margin-bottom: 18px;
+  color: rgb(255 255 255 / 45%);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footerCol ul {
+  display: grid;
+  gap: 12px;
+}
+
+.footerCol a {
+  color: rgb(255 255 255 / 88%);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.footerCol a:hover {
+  color: var(--lime);
+}
+
+.footerSoon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.footerSoon small {
+  padding: 1px 7px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Big faded wordmark; the divider below is pulled up to run across it */
+.footerWord {
+  margin: 72px 0 0;
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: var(--word-size);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgb(201 194 255 / 24%) 10%, rgb(201 194 255 / 0%) 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.footerBottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: calc(var(--word-size) * -0.3);
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: rgb(255 255 255 / 55%);
+  font-size: 14px;
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.toTop:hover {
+  border-color: var(--lime);
+  background: rgb(255 255 255 / 6%);
+}
+
+@media (max-width: 1023px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .footerBrand {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer {
+    --word-size: 27vw;
+
+    padding-top: 56px;
+  }
+
+  .footerCols {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+  }
+
+  .footerStatement {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Motion for this page. Hero: the lines arrive in reading order on load, then the
+   "Prove you're ready." stamp lands. How: the orbit ring turns slowly and the hub
+   pulses, saying "this is a loop". Scroll-in for the rest is in motion.tsx. */
+
+.heroTop,
+.heroTitle > span,
+.heroRow,
+.heroSteps li {
+  animation: heroIn 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.heroTitle > span:nth-child(2) { animation-delay: 120ms; }
+.heroRow { animation-delay: 300ms; }
+.heroSteps li:nth-child(1) { animation-delay: 420ms; }
+.heroSteps li:nth-child(2) { animation-delay: 490ms; }
+.heroSteps li:nth-child(3) { animation-delay: 560ms; }
+.heroSteps li:nth-child(4) { animation-delay: 630ms; }
+.heroSteps li:nth-child(5) { animation-delay: 700ms; }
+
+.heroTitle mark {
+  animation: stamp 600ms 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.hub {
+  position: relative;
+}
+
+.hub::after {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  border: 3px solid var(--brand);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.orbit::before {
+  animation: spin 60s linear infinite;
+}
+
+/* Reduced motion: the hero still fades in; nothing moves, stamps or loops */
+@media (prefers-reduced-motion: reduce) {
+  .heroTop,
+  .heroTitle > span,
+  .heroRow,
+  .heroSteps li,
+  .heroTitle mark {
+    animation-name: fadeIn;
+  }
+
+  .hub::after,
+  .orbit::before {
+    animation: none;
+  }
+
+  .hub::after {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.15;
+    rotate: 4deg;
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Aisha's story (aisha.tsx): one sample student carried through every section. The
+   same card shows up in each section head, and a one-line version sits inside cards.
+   Doubled classes keep section styles (like the CTA's white paragraph) off it. */
+
+.aisha.aisha {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 520px;
+  padding: 14px 18px 14px 14px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-align: left;
+}
+
+.aisha.aisha small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--brand);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aisha.aisha p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.aishaAvatar,
+.aishaDot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--white);
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-weight: 800;
+}
+
+.aishaAvatar {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+
+/* In a section head (title | lead): sits under the lead, in the right-hand column */
+.aishaHead {
+  grid-column: -2 / -1;
+}
+
+.aishaLine.aishaLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.aishaLine b {
+  font-weight: 800;
+}
+
+.aishaDot {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  font-size: 9.5px;
+}
+
+.roadmapAisha {
+  margin-top: 32px;
+}
+
+/* At the foot of a card, under a dashed rule */
+.cardAisha.cardAisha {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px dashed rgb(26 20 70 / 22%);
+}
+
+/* FAQ: the heading stays put beside the questions while you scroll them (two-column
+   layout only; below 1024px the FAQ stacks and the heading scrolls normally). Top
+   clears the sticky nav (74px) with room to breathe. */
+
+@media (min-width: 1024px) {
+  .faqSide {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+/* What it is: chain */
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.chain li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 18px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+.chain b {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.chainIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--line);
+  border-radius: 12px;
+}
+
+.chainArrow {
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  transform: translateY(-50%);
+}
+
+.notGrid {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.notTitle {
+  align-self: center;
+  padding-right: 12px;
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.notCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 18px 20px;
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius);
+}
+
+.notCard b {
+  color: var(--ink);
+  font-size: 17px;
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: var(--brand);
+}
+
+.notCard p {
+  grid-column: 2;
+  font-size: 15px;
+}
+
+.notX {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--ink);
+}
+
+/* How: the orbit layout from the main page's product section, in this page's
+   bold style. Five step cards sit clockwise around a "Job-ready" hub on wide
+   screens (top-left, top-right, right, bottom, left); below 1200px they become a grid. */
+
+.orbit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 16px;
+}
+
+.hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--brand);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  text-align: center;
+}
+
+.hubLabel {
+  color: rgb(255 255 255 / 78%);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hubTitle {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(30px, 2.8vw, 40px);
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hubTitle mark {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.orbitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.orbitCard:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.orbitTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orbitTop h3 {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.orbitNum {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.orbitWho {
+  display: grid;
+  gap: 10px;
+}
+
+.orbitWho div {
+  display: grid;
+  gap: 3px;
+}
+
+.orbitWho dt {
+  justify-self: start;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.orbitWho dt.orbitSkillie {
+  background: var(--brand);
+}
+
+.orbitWho dd {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.orbitGet {
+  display: grid;
+  gap: 1px;
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.orbitGet small {
+  color: var(--text);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Desktop ring: clockwise from top-left, hub in the middle */
+@media (min-width: 1200px) {
+  .orbit {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 28px 20px;
+    align-items: center;
+  }
+
+  .orbit::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(620px, 60%);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 3px dashed var(--ink);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+
+  .hub {
+    grid-area: 2 / 3;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 18px;
+    box-shadow: 6px 6px 0 var(--ink), 0 0 0 14px var(--paper);
+  }
+
+  .orbitCard:nth-of-type(1) { grid-area: 1 / 2; }
+  .orbitCard:nth-of-type(2) { grid-area: 1 / 4; }
+  .orbitCard:nth-of-type(3) { grid-area: 2 / 5; }
+  .orbitCard:nth-of-type(4) { grid-area: 3 / 3; }
+  .orbitCard:nth-of-type(5) { grid-area: 2 / 1; }
+}
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  .orbit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hub {
+    grid-column: 1 / -1;
+  }
+
+  .orbitCard:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Features: pillar explorer */
+
+.pillars {
+  display: grid;
+  gap: 20px;
+}
+
+.pillarTabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pillarTab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.pillarTab:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.pillarTabOn {
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.pillarNum {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.pillarPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  padding: 40px;
+  border: var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  animation: panelIn 260ms ease-out;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0.5;
+    transform: translateY(8px);
+  }
+}
+
+.pillarMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink);
+}
+
+.pillarStep {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pillarMain h3 {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pillarSummary {
+  font-size: 18px;
+}
+
+.pillarGet {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.pillarGet small {
+  display: block;
+  color: rgb(255 255 255 / 65%);
+  font-size: 12px;
+}
+
+.pillarGet b {
+  font-size: 17px;
+}
+
+.pillarFeatures {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.pillarFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.featureName {
+  flex: 1;
+}
+
+.featureTick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* Readiness */
+
+.readyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+}
+
+.ready {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+  border: var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.readyTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.readyTop b {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.readyList {
+  display: grid;
+  gap: 8px;
+}
+
+.readyList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.readyList b {
+  display: block;
+  color: var(--ink);
+}
+
+.readyList small {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level i {
+  display: flex;
+  gap: 2px;
+  width: 22px;
+  height: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--white);
+}
+
+.level_strong { background: var(--lime); }
+.level_strong i { background: var(--ink); }
+.level_some { background: var(--yellow); }
+.level_some i { background: linear-gradient(90deg, var(--ink) 50%, var(--white) 50%); }
+.level_missing { background: var(--pink); }
+
+.readyNote {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px dashed var(--ink);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.readyNote svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Roadmap points */
+
+.points {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.points li {
+  display: flex;
+  gap: 14px;
+}
+
+.points li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.points b {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.points p {
+  font-size: 15px;
+}
+
+/* Practice */
+
+.practice {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.practiceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.practiceCard h3 {
+  margin-top: 6px;
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.practiceCard .ticksSmall,
+.practiceCard ul {
+  font-size: 14.5px;
+}
+
+.practiceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Status board */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.column {
+  border: var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: var(--line);
+  color: var(--ink);
+}
+
+.columnHead b {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.columnHead small {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.column ul {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.column li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.column li svg {
+  flex: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .chain li:nth-child(3) .chainArrow {
+    display: none;
+  }
+
+  .pillarTabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .practice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .notGrid,
+  .readyGrid,
+  .board,
+  .pillarPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .pillarPanel {
+    padding: 28px;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 639px) {
+  .chain {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .chain li {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .chainArrow,
+  .chain li:nth-child(3) .chainArrow {
+    display: grid;
+    top: auto;
+    right: auto;
+    bottom: -21px;
+    left: 30px;
+    transform: rotate(90deg);
+  }
+
+  .practice {
+    grid-template-columns: 1fr;
+  }
+
+  .pillarTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillarTab {
+    font-size: 17px;
+  }
+
+  .pillarPanel {
+    padding: 22px 18px;
+  }
+
+  .pillarFeatures li,
+  .readyList li {
+    flex-wrap: wrap;
+  }
+
+  .readyList li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillarPanel {
+    animation: none;
+  }
+}
