@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skillie frontend
 
-## Getting Started
+The Skillie website and resume builder: landing page, sign-up and login,
+dashboard, profile, the resume editor with live preview, templates and PDF
+download. Next.js, React, Tailwind. All data comes from the backend in
+`../backend`.
 
-First, run the development server:
+## Run it
+
+Start the backend first (see `../backend/README.md`), then:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # only if the backend isn't on http://localhost:4000
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it talks to the backend
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **In the browser**, code calls this site's own `/api/*` (`lib/api/client.ts`).
+  `next.config.ts` forwards those requests to `BACKEND_URL`, so the session
+  cookie is first-party and the Google redirect URI is
+  `http://localhost:3000/api/auth/google/callback`.
+- **On the server**, pages read data in `lib/api/server.ts`, which calls
+  `BACKEND_URL` directly with the visitor's cookies. A 401 sends the visitor to
+  `/login`; a 404 shows the not-found page.
+- **Forms and buttons** use the functions in `lib/api/auth.ts` and
+  `lib/api/resumes.ts`. Auth forms use `useApiAction`
+  (`hooks/use-api-action.ts`), which navigates when an action returns
+  `redirectTo`. After a change, `router.refresh()` re-renders the page with
+  fresh data.
+- `proxy.ts` makes the quick redirects: no session cookie on `/dashboard` →
+  `/login`; signed in on `/login` or `/signup` → `/dashboard`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`lib/resume/` (document shape, `normalize`, formatting) is shared with the
+backend's `src/resume-domain/`. The two apps are separate repositories, so it is
+copied; change both together.
+"# skillie-frontend-v3.1" 
