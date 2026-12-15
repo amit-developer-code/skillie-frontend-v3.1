@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import x from "./l1.module.css"
 
 /*
- * One sample student whose story runs down /landing-1, so every section shows the same
+ * One sample student whose story runs down the home page, so every section shows the same
  * person at the same point instead of unrelated mock data. Keep her facts consistent:
  *
  * Aisha Khan, final-year BCA student in Pune, aiming for Frontend developer.

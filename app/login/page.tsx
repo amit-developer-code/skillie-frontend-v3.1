@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { AuthPage } from "@/components/auth-page"
+import { BoldAuthPage } from "@/components/auth-bold/bold-auth-page"
 import { LoginForm } from "@/components/login-form"
 
 export const metadata: Metadata = {
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <AuthPage>
+    <BoldAuthPage>
       <LoginForm />
-    </AuthPage>
+    </BoldAuthPage>
   )
 }

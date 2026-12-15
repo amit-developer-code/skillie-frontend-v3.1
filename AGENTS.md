@@ -27,7 +27,12 @@ designing or building any new feature, and keep new work consistent with it.
 
 The planned landing page, section by section with its copy, is in
 [`../docs/landing-page-layout.md`](../docs/landing-page-layout.md). Follow it when
-rebuilding `app/page.tsx`.
+rebuilding the sectioned landing page in `app/landing-1/page.tsx`.
+
+The home page (`/`, `app/page.tsx`) is now the bold design in `components/landing-1/`
+(styles on top of `components/landing-v2/`), with one sample student's story running
+through it. The sectioned landing page that used to be `/` swapped places with it and is
+kept as a reference at `/landing-1` (`app/landing-1/page.tsx`, kept out of search).
 
 Landing-page sections are being split into components with several versions
 each, in `components/landing/sections/<section>/`. Each folder's `index.tsx`
@@ -37,7 +42,7 @@ Shared colours, buttons and fonts are in `components/landing/base.module.css`
 (`.theme` on the page root) and `components/landing/fonts.ts`. Every version
 is previewed at `/refernace/<section>`; add new sections to the list in
 `app/refernace/page.tsx`. Done so far: Navigation, Hero, Six-step promise, Six career pillars, How it works, Roadmap deep-dive, Evidence and readiness, Practice and assessments, Career tools, Rewards.
-`app/page.tsx` holds only the sections picked so far; the page as it was
+`app/landing-1/page.tsx` holds only the sections picked so far; the page as it was
 before the split (all 14 sections and the footer) is in
 `../docs/legacy-landing/` for reference when building the remaining sections.
 

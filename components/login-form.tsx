@@ -44,8 +44,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div className={cn("flex w-full flex-col gap-8", className)} {...props}>
       <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-3xl font-semibold text-foreground">Welcome back!</h1>
-        <p className="text-sm text-muted-foreground">Log in to keep building your resume.</p>
+        <h1 className="font-heading text-3xl font-semibold text-foreground">
+          Welcome <mark>back!</mark>
+        </h1>
+        <p className="text-sm text-muted-foreground">Pick up where you left off.</p>
       </div>
 
       <React.Suspense fallback={null}>

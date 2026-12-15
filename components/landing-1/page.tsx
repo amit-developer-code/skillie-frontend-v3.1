@@ -713,7 +713,7 @@ function Footer() {
       <div className={s.wrap}>
         <div className={x.footerGrid}>
           <div className={x.footerBrand}>
-            <Link href="/landing-1" className={x.footerLogo} aria-label="Skillie home">
+            <Link href="/" className={x.footerLogo} aria-label="Skillie home">
               <LogoWordmark title="Skillie" />
             </Link>
             <p className={x.footerStatement}>Learn the right skills. Prove you&apos;re ready. Take your next step.</p>
@@ -762,7 +762,7 @@ export function Landing1() {
   return (
     <>
       <Motion />
-      <Nav items={navItems} home="/landing-1" />
+      <Nav items={navItems} home="/" />
       <main>
         <Hero />
         <Marquee />

@@ -2258,7 +2258,7 @@
   }
 }
 
-/* Unified mode: opt-in, set on the page root by /landing-1 (this page does not use it).
+/* Unified mode: opt-in, set on the page root by the home page (app/page.tsx); /landing does not use it.
    Ties the sections into one story, the way a numbered editorial site reads:
    - every section kicker looks the same and carries a running number (01 / …);
    - every heading highlight uses one colour, and sweeps in as it scrolls into view;
@@ -2334,6 +2334,72 @@
     transform-origin: 0 50%;
     animation: pageProgress linear both;
     animation-timeline: scroll(root);
+  }
+}
+
+/* Detail motion inside cards, once the card has scrolled in (data-motion="in"):
+   the XP bar fills to its value, streak days tick in left to right, the planner's
+   day bars grow, and FAQ answers slide open. Motion only; values are always there. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .unified .xpBar i {
+    transform-origin: 0 50%;
+    transition: scale 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms;
+  }
+
+  .unified [data-motion="out"] .xpBar i {
+    scale: 0 1;
+  }
+
+  .unified .streak li {
+    transition: scale 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .unified [data-motion="out"] .streak li {
+    scale: 0;
+  }
+
+  .unified .streak li:nth-child(1) { transition-delay: 345ms; }
+  .unified .streak li:nth-child(2) { transition-delay: 390ms; }
+  .unified .streak li:nth-child(3) { transition-delay: 435ms; }
+  .unified .streak li:nth-child(4) { transition-delay: 480ms; }
+  .unified .streak li:nth-child(5) { transition-delay: 525ms; }
+  .unified .streak li:nth-child(6) { transition-delay: 570ms; }
+  .unified .streak li:nth-child(7) { transition-delay: 615ms; }
+  .unified .streak li:nth-child(8) { transition-delay: 660ms; }
+  .unified .streak li:nth-child(9) { transition-delay: 705ms; }
+  .unified .streak li:nth-child(10) { transition-delay: 750ms; }
+  .unified .streak li:nth-child(11) { transition-delay: 795ms; }
+  .unified .streak li:nth-child(12) { transition-delay: 840ms; }
+  .unified .streak li:nth-child(13) { transition-delay: 885ms; }
+  .unified .streak li:nth-child(14) { transition-delay: 930ms; }
+
+  .unified .dayBar i {
+    transform-origin: 50% 100%;
+    transition: scale 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .unified [data-motion="out"] .dayBar i {
+    scale: 1 0;
+  }
+
+  .unified .week li:nth-child(1) .dayBar i { transition-delay: 270ms; }
+  .unified .week li:nth-child(2) .dayBar i { transition-delay: 340ms; }
+  .unified .week li:nth-child(3) .dayBar i { transition-delay: 410ms; }
+  .unified .week li:nth-child(4) .dayBar i { transition-delay: 480ms; }
+  .unified .week li:nth-child(5) .dayBar i { transition-delay: 550ms; }
+  .unified .week li:nth-child(6) .dayBar i { transition-delay: 620ms; }
+  .unified .week li:nth-child(7) .dayBar i { transition-delay: 690ms; }
+
+  .unified .faqItem[open] p {
+    animation: answerIn 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
   }
 }
 

@@ -29,7 +29,7 @@ const defaultReceipts: ReceiptRow[] = [
 
 /**
  * Toggle between a typical resume skills list and the same person's evidence on Skillie.
- * Pass `title`, `claims` and `receipts` to show a named person's passport (as /landing-1 does).
+ * Pass `title`, `claims` and `receipts` to show a named person's passport (as the home page does).
  */
 export function Receipts({
   title = "Skill Passport",

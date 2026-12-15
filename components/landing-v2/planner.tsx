@@ -29,7 +29,7 @@ function plan(hours: number) {
 
 /**
  * Roadmap mock-up with an hours-per-week slider that replans the week and the finish date.
- * The props let a page show a named person's roadmap (as /landing-1 does); the defaults are
+ * The props let a page show a named person's roadmap (as the home page does); the defaults are
  * the generic sample.
  */
 export function Planner({

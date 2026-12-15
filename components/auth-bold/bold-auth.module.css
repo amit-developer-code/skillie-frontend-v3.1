@@ -1,0 +1,434 @@
+/* Auth pages in the home page's bold style. Theme variables (--ink, --brand, --lime,
+   --line, --shadow, --paper…) come from .page (landing-v2) + .indigo (landing-1).
+   Order: layout, form card and the form's own controls, the indigo panel, motion. */
+
+/* Layout: form on the left, indigo panel on the right (panel hidden below 1024px) */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 100svh;
+  padding: 16px;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px;
+}
+
+.logo {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: 8px;
+  color: var(--brand);
+}
+
+.logo svg {
+  width: auto;
+  height: 38px;
+}
+
+.logo:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.copy {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+/* The form card */
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px;
+  border: var(--line);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The login form's own pieces (components/login-form.tsx, auth-fields.tsx, ui/*),
+   restyled only inside this card. Unlayered module CSS wins over the Tailwind
+   utilities those components use, so nothing outside this page changes. */
+
+.form {
+  --field-surface: var(--white);
+
+  color: var(--text);
+}
+
+.form h1 {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.form h1 mark {
+  padding: 0 0.12em;
+  border-radius: 0.12em;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.form h1 + p {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.form [data-slot="field-label"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.form [data-slot="input"] {
+  height: 54px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.form [data-slot="input"]:focus-visible {
+  border-color: var(--brand);
+  box-shadow: 4px 4px 0 var(--brand);
+}
+
+.form [data-slot="input"][aria-invalid="true"] {
+  border-color: #c0264b;
+  box-shadow: 4px 4px 0 #c0264b;
+}
+
+/* Primary (Login) and the soft "send again": indigo press buttons */
+.form [data-slot="button"]:is([class*="bg-primary"], [class*="bg-soft"]) {
+  height: 54px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.form [data-slot="button"][class*="bg-soft"] {
+  height: 40px;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.form [data-slot="button"]:is([class*="bg-primary"], [class*="bg-soft"], [class*="bg-card"]):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.form [data-slot="button"]:is([class*="bg-primary"], [class*="bg-soft"], [class*="bg-card"]):active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Google / LinkedIn: white sticker buttons */
+.form [data-slot="button"][class*="bg-card"] {
+  height: 50px;
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.form a:not([data-slot]) {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.form [role="alert"],
+.form [role="status"] {
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+
+/* The indigo panel */
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  overflow: hidden;
+  padding: 56px 52px;
+  border: var(--line);
+  border-radius: 32px;
+  background-color: var(--brand);
+  background-image: radial-gradient(rgb(255 255 255 / 16%) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  box-shadow: var(--shadow-lg);
+  color: var(--white);
+}
+
+.kicker {
+  width: fit-content;
+  padding: 6px 12px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: -1.5deg;
+}
+
+.title {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(40px, 4.4vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.title mark {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 0.12em 0.04em;
+  border: var(--line);
+  border-radius: 0.14em;
+  background: var(--lime);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  rotate: -1.5deg;
+}
+
+/* Sample Skill Passport sticker */
+
+.passport {
+  width: min(100%, 440px);
+  margin-top: auto;
+  padding: 20px;
+  border: var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  rotate: 2deg;
+}
+
+.passportHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.passportHead div {
+  display: grid;
+  flex: 1;
+}
+
+.passportHead b {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.passportHead small {
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--white);
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.passport ul {
+  display: grid;
+  gap: 8px;
+}
+
+.passport li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.passport li div {
+  display: grid;
+  min-width: 0;
+}
+
+.passport li b {
+  font-size: 14.5px;
+}
+
+.passport li small {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.live {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 440px;
+  color: rgb(255 255 255 / 88%);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.liveDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+/* Motion: the card rises in, the tagline stamp lands, the passport rows arrive one by
+   one, and the live dot pulses. Fades only under reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .kicker,
+  .title,
+  .passport,
+  .live {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .title { animation-delay: 80ms; }
+  .passport { animation-delay: 220ms; }
+  .live { animation-delay: 360ms; }
+
+  .title mark {
+    animation: stamp 560ms 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
+  .passport li {
+    animation: rowIn 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .passport li:nth-child(1) { animation-delay: 520ms; }
+  .passport li:nth-child(2) { animation-delay: 600ms; }
+  .passport li:nth-child(3) { animation-delay: 680ms; }
+
+  .liveDot {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .kicker,
+  .title,
+  .passport,
+  .live {
+    animation: fade 400ms ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.15;
+    rotate: 4deg;
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    translate: -16px 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    scale: 1.35;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Below 1024px: the panel goes; the form card fills the page */
+
+@media (max-width: 1023px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 8px;
+  }
+
+  .side {
+    padding: 12px 10px;
+  }
+
+  .card {
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+}

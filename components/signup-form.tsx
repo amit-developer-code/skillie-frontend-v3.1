@@ -17,7 +17,9 @@ export function SignupForm() {
   return (
     <div className="flex w-full flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-3xl font-semibold text-foreground">Create your account</h1>
+        <h1 className="font-heading text-3xl font-semibold text-foreground">
+          Create your <mark>account</mark>
+        </h1>
         <p className="text-sm text-muted-foreground">
           Free for up to 3 resumes. We&apos;ll email you a link to confirm your address.
         </p>

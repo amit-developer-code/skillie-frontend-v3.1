@@ -348,7 +348,7 @@ const soonTools = [
   { name: "Application tracker", body: "Every job you applied to, every follow-up.", icon: Briefcase01Icon, color: "pink" },
 ] as const
 
-/** `note` (optional) is shown under the intro; /landing-1 uses it to carry its sample story. */
+/** `note` (optional) is shown under the intro; the home page uses it to carry its sample story. */
 export function Tools({ note }: { note?: ReactNode } = {}) {
   return (
     <section id="tools" className={s.section}>

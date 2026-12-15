@@ -29,7 +29,7 @@ const pillars: {
   summary: string
   features: Feature[]
   get: string
-  /** What Aisha, the sample student on /landing-1, did with this pillar */
+  /** What Aisha, the sample student on the home page, did with this pillar */
   aisha: string
   icon: IconSvgElement
   color: "lime" | "sky" | "pink" | "yellow" | "violet" | "orange"
